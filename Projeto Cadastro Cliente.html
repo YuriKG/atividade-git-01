@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Formulário de Cadastro -->
+    <div class="container">
+        <h2>Cadastrar Cliente</h2>
+        <form id="clienteForm">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" required placeholder="Ex: Maria Silva">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required placeholder="Ex: maria@email.com">
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <!-- Tabela de Exibição -->
+    <div class="container">
+        <h2>Clientes Cadastrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaClientes">
+                <!-- Os dados cadastrados aparecerão aqui -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('clienteForm');
+        const tabela = document.getElementById('tabelaClientes');
+
+        // Carrega clientes do localStorage ao abrir a página
+        document.addEventListener('DOMContentLoaded', carregarClientes);
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+
+            const cliente = { nome, email };
+
+            salvarCliente(cliente);
+            adicionarLinhaTabela(cliente);
+
+            form.reset();
+        });
+
+        function salvarCliente(cliente) {
+            let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+            clientes.push(cliente);
+            localStorage.setItem('clientes', JSON.stringify(clientes));
+        }
+
+        function carregarClientes() {
+            let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+            clientes.forEach(adicionarLinhaTabela);
+        }
+
+        function adicionarLinhaTabela(cliente) {
+            const linha = document.createElement('tr');
+            linha.innerHTML = `
+                <td>${cliente.nome}</td>
+                <td>${cliente.email}</td>
+            `;
+            tabela.appendChild(linha);
+        }
+    </script>
+
+</body>
+</html>
